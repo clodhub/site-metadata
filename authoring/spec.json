@@ -1,0 +1,239 @@
+{
+  "name": "site-metadata",
+  "version": "0.1.0",
+  "sourceRevision": "219d7dc979278f850fe0efd83c5e11eee26c3217",
+  "title": "Site metadata",
+  "description": "What search engines and link previews read about a shop's site: schema.org structured data for the business, page metadata with an address for each language, sitemap.xml and robots.txt.",
+  "facilities": [
+    {
+      "id": "site-metadata",
+      "description": "schema.org LocalBusiness structured data, Next.js page metadata with language alternates, sitemap.xml and robots.txt"
+    }
+  ],
+  "provides": [
+    {
+      "id": "site-metadata",
+      "type": "com.clodhub/site-metadata",
+      "version": "1.0.0",
+      "path": "interfaces/site-metadata.json"
+    }
+  ],
+  "requires": [],
+  "collect": [
+    {
+      "id": "businessType",
+      "type": "string",
+      "grammar": "identifier",
+      "required": false,
+      "secret": false,
+      "default": "LocalBusiness"
+    }
+  ],
+  "dependencies": [],
+  "tools": {
+    "node": "26.5"
+  },
+  "suites": [
+    {
+      "id": "web",
+      "argv": [
+        "node",
+        "--test",
+        "tests/web.test.ts"
+      ]
+    }
+  ],
+  "templates": [
+    "implementation/server/settings.ts"
+  ],
+  "text": {
+    "purpose": "A shop is found through search engines and shared as links, so every page needs a title, a description, its address in each language and a preview card, and the site needs structured data that says what the business is, where it is and when it opens. This component gives them as plain values: `localBusiness` writes schema.org JSON-LD for LocalBusiness or one of the 130 schema.org types below it (`BeautySalon`, `DaySpa`, `Store`, `Restaurant` ...); `pageMetadata` returns the object a Next.js `generateMetadata` returns, with the canonical address, the address in every language and `x-default`, Open Graph and Twitter cards; `localisedPath` applies the as-needed language prefix (the default language at `/`, the others at `/<language>/...`); `sitemapXml` and `robotsTxt` write the two files crawlers ask for; `jsonLdScript` makes the structured data safe to put inside a script element.",
+    "userInputs": "`businessType` is the schema.org type of the business (`LocalBusiness` by default; for example `BeautySalon`, `HealthAndBeautyBusiness` or `Store`). The facts (name, address, telephone, email, opening hours, price range) come from the shop's content and the opening-hours component, not from settings; `priceRange` is an argument because no setting grammar holds a currency sign.",
+    "integration": "The root layout calls `localBusiness(facts)` with the opening hours from opening-hours `openingHoursSpecification(schedule.hours)` and renders `<script type=\"application/ld+json\" dangerouslySetInnerHTML={{ __html: jsonLdScript(data) }} />` in the head. Each page's `generateMetadata` returns `pageMetadata({ title, description, siteName, siteAddress, path, language, languages, defaultLanguage })` with the path as written without a language prefix. `app/sitemap.xml/route.ts` answers `sitemapXml(siteAddress, pages, defaultLanguage)` as `application/xml`, and `app/robots.txt/route.ts` answers `robotsTxt(siteAddress, [\"/admin\", \"/en/admin\", \"/api/\"])` as `text/plain`. `siteAddress` is the site-host component's setting. Server only.",
+    "infrastructure": "No service or account.",
+    "verification": "`tests/web.test.ts` checks the settings template and the business type list, the JSON-LD against the source layout's for the same facts and with every optional fact, the as-needed prefix rule, the metadata against the source layout's alternates and Open Graph locales, a deeper page, an image, a site under a path and accented paths, the sitemap with language alternates, `x-default` and escaping, robots.txt, and that hostile text cannot close the JSON-LD script element. The class suite (`classes/site-metadata-class/check.mjs`) checks the shared contract on any implementation.",
+    "scenarios": "A day spa in Madrid with Spanish at `/` and English at `/en` shows in search results with its opening hours and as a rich card when a client shares a treatment page. A clothes shop sets `businessType` to `ClothingStore`. A search engine reads `/sitemap.xml`, finds both language versions of every page and never indexes the admin pages.",
+    "updates": "Patch updates replace the files only; nothing is stored. Removing the component removes the structured data and the two files; pages keep the titles the application gives them."
+  },
+  "agentInstructions": "Select this component for the site-metadata slot of every web shop. Set `businessType` to the most specific schema.org type that fits the shop (the recipe's business question; `LocalBusiness` when unsure). Connect the provided `site-metadata` to the application, whose layout, pages and `sitemap.xml` and `robots.txt` routes call it; pass the site-host component's `siteAddress` and the opening-hours component's schema.org hours.",
+  "developerInstructions": "Nothing to supply. List every public page in the sitemap route with the languages it exists in, and the admin and API prefixes in the robots route. Check the structured data with the Schema Markup Validator (https://validator.schema.org) and the sitemap in the search engine's webmaster tools once the site is live.",
+  "suitability": {
+    "format": 1,
+    "jobs": [
+      "site-metadata"
+    ],
+    "profiles": [
+      {
+        "id": "any",
+        "load": {},
+        "cost": "none",
+        "regions": [
+          "any"
+        ],
+        "compliance": []
+      }
+    ],
+    "notes": "A library: it runs in the shop's own server process and needs no provider."
+  },
+  "infrastructure": {
+    "accounts": [],
+    "deployedReason": "No deployed service: the metadata is computed in the application's own server process."
+  },
+  "modules": {
+    "server": "server/index.ts"
+  },
+  "toolchains": {
+    "server": [
+      {
+        "name": "node",
+        "versionRange": ">=26.5.0 <27.0.0",
+        "probe": [
+          "node",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "node"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "OpenJS.NodeJS"
+          ],
+          "linux": null
+        },
+        "manual": "Without the package manager, install Node 26 from nodejs.org (the installer, or the zip or tar archive with its folder put first on PATH); on Linux also from the NodeSource repository."
+      }
+    ]
+  },
+  "upstream": [],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=26.5.0 <27.0.0"
+    },
+    "frameworks": {},
+    "dependencies": [],
+    "styles": {
+      "scope": "none",
+      "namespaces": [],
+      "conflicts": []
+    }
+  },
+  "maintenance": {
+    "owners": [
+      "Level N Ltd"
+    ],
+    "contact": "https://github.com/clodhub/site-metadata/issues",
+    "repository": "https://github.com/clodhub/site-metadata",
+    "updates": {
+      "source": "https://github.com/clodhub/site-metadata/releases",
+      "strategy": "manual"
+    }
+  },
+  "classes": [
+    {
+      "reference": {
+        "name": "pkg:clod/com.clodhub/site-metadata-class",
+        "version": "1.0.0",
+        "digest": "09d99b79353e61658cc4dae62d2f34c2c293bd9fa09a351c0bd5660026173705"
+      },
+      "descriptor": {
+        "format": 3,
+        "name": "pkg:clod/com.clodhub/site-metadata-class",
+        "version": "1.0.0",
+        "title": "Site metadata",
+        "summary": "schema.org structured data for a local business, page metadata with an address per language, sitemap.xml and robots.txt",
+        "category": "presentation/page-sections",
+        "presentation": "none",
+        "provides": [
+          {
+            "type": "com.clodhub/site-metadata",
+            "version": "1.0.0",
+            "path": "classes/site-metadata-class/site-metadata.json",
+            "modules": {
+              "server": [
+                "server/index.ts"
+              ]
+            }
+          }
+        ],
+        "requires": [],
+        "settings": {
+          "type": "object",
+          "properties": {
+            "businessType": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "inventory": [
+          {
+            "path": "classes/site-metadata-class/check.mjs",
+            "digest": "698367f662011fedfd18720ad38c32b0f292d2380d1917c84ca86f7133d37ea0"
+          },
+          {
+            "path": "classes/site-metadata-class/runtime.mjs",
+            "digest": "1d85f0dae92d5c6c859cd48a4211a933718ae3e168554a2b00806183c4b661f0"
+          },
+          {
+            "path": "classes/site-metadata-class/site-metadata.json",
+            "digest": "9b1196c04aa25bf53b3f11b04f968afb4963cce7bfcf3ae46e4945e9d7529d21"
+          }
+        ],
+        "verification": [
+          {
+            "id": "shared",
+            "root": "package",
+            "argv": [
+              "node",
+              "classes/site-metadata-class/check.mjs"
+            ],
+            "cwd": ".",
+            "prepare": [],
+            "tools": {
+              "node": "26.5"
+            },
+            "fixtures": [
+              "classes/site-metadata-class/check.mjs"
+            ],
+            "locks": [],
+            "network": false,
+            "timeoutSeconds": 60,
+            "expectedExit": 0,
+            "scope": "required-local",
+            "requirements": []
+          }
+        ]
+      }
+    }
+  ],
+  "implements": [
+    {
+      "name": "pkg:clod/com.clodhub/site-metadata-class",
+      "version": "1.0.0",
+      "digest": "09d99b79353e61658cc4dae62d2f34c2c293bd9fa09a351c0bd5660026173705"
+    }
+  ],
+  "release": {
+    "channel": "features",
+    "fixes": []
+  },
+  "images": [],
+  "vulnerabilityWaivers": [],
+  "supportedPlatforms": [
+    "server"
+  ],
+  "licence": "Apache-2.0",
+  "licenceFile": "LICENCE",
+  "noticeFile": "NOTICE",
+  "platforms": [
+    "server"
+  ]
+}

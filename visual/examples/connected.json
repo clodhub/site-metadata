@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "site-metadata-connected",
+  "title": "Site metadata: connected consumer",
+  "status": "example",
+  "view": "component",
+  "focus": "component",
+  "definitions": [
+    {
+      "id": "com.clodhub.site-metadata",
+      "name": "Site metadata",
+      "kind": "component",
+      "status": "example",
+      "package": "pkg:clod/com.clodhub/site-metadata",
+      "version": "0.1.0",
+      "ports": [
+        {
+          "id": "site-metadata",
+          "name": "Site metadata",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/site-metadata",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": [
+        {
+          "id": "businessType",
+          "name": "Businesstype",
+          "type": "string",
+          "required": false,
+          "secret": false,
+          "default": "LocalBusiness"
+        }
+      ]
+    },
+    {
+      "id": "consumer",
+      "name": "Example application consumer",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "site-metadata",
+          "name": "Site metadata",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/site-metadata",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        }
+      ],
+      "settings": []
+    }
+  ],
+  "instances": [
+    {
+      "id": "component",
+      "name": "Site metadata",
+      "definition": "com.clodhub.site-metadata",
+      "configuration": {}
+    },
+    {
+      "id": "consumer",
+      "name": "Example consumer",
+      "definition": "consumer",
+      "configuration": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "component",
+        "port": "site-metadata"
+      },
+      "target": {
+        "instance": "consumer",
+        "port": "site-metadata"
+      }
+    }
+  ]
+}

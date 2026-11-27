@@ -1,0 +1,20 @@
+// LocalBusiness and every type below it in schema.org version 30.1 (https://schema.org/LocalBusiness).
+export const BUSINESS_TYPES: readonly string[] = [
+  "LocalBusiness", "AccountingService", "AdultEntertainment", "AmusementPark", "AnimalShelter", "ArchiveOrganization", "ArtGallery",
+  "Attorney", "AutoBodyShop", "AutoDealer", "AutoPartsStore", "AutoRental", "AutoRepair", "AutoWash", "AutomatedTeller",
+  "AutomotiveBusiness", "Bakery", "BankOrCreditUnion", "BarOrPub", "BeautySalon", "BedAndBreakfast", "BikeStore", "BookStore",
+  "BowlingAlley", "Brewery", "CafeOrCoffeeShop", "Campground", "Casino", "ChildCare", "ClothingStore", "ComedyClub", "ComputerStore",
+  "ConvenienceStore", "CovidTestingFacility", "DaySpa", "Dentist", "DepartmentStore", "Distillery", "DryCleaningOrLaundry", "Electrician",
+  "ElectronicsStore", "EmergencyService", "EmploymentAgency", "EntertainmentBusiness", "ExerciseGym", "FastFoodRestaurant",
+  "FinancialService", "FireStation", "Florist", "FoodEstablishment", "FurnitureStore", "GardenStore", "GasStation", "GeneralContractor",
+  "GolfCourse", "GovernmentOffice", "GroceryStore", "HVACBusiness", "HairSalon", "HardwareStore", "HealthAndBeautyBusiness", "HealthClub",
+  "HobbyShop", "HomeAndConstructionBusiness", "HomeGoodsStore", "Hospital", "Hostel", "Hotel", "HousePainter", "IceCreamShop",
+  "IndividualPhysician", "InsuranceAgency", "InternetCafe", "JewelryStore", "LegalService", "Library", "LiquorStore", "Locksmith",
+  "LodgingBusiness", "MedicalBusiness", "MedicalClinic", "MensClothingStore", "MobilePhoneStore", "Motel", "MotorcycleDealer",
+  "MotorcycleRepair", "MovieRentalStore", "MovieTheater", "MovingCompany", "MusicStore", "NailSalon", "NightClub", "Notary",
+  "OfficeEquipmentStore", "Optician", "OutletStore", "PawnShop", "PetStore", "Pharmacy", "Physician", "PhysiciansOffice", "Plumber",
+  "PoliceStation", "PostOffice", "ProfessionalService", "PublicSwimmingPool", "RadioStation", "RealEstateAgent", "RecyclingCenter", "Resort",
+  "Restaurant", "RoofingContractor", "SelfStorage", "ShoeStore", "ShoppingCenter", "SkiResort", "SportingGoodsStore", "SportsActivityLocation",
+  "SportsClub", "StadiumOrArena", "Store", "TattooParlor", "TelevisionStation", "TennisComplex", "TireShop", "TouristInformationCenter",
+  "ToyStore", "TravelAgency", "VacationRental", "WholesaleStore", "Winery",
+];

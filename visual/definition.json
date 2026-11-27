@@ -1,0 +1,28 @@
+{
+  "id": "com.clodhub.site-metadata",
+  "name": "Site metadata",
+  "kind": "component",
+  "status": "example",
+  "package": "pkg:clod/com.clodhub/site-metadata",
+  "version": "0.1.0",
+  "ports": [
+    {
+      "id": "site-metadata",
+      "name": "Site metadata",
+      "direction": "output",
+      "kind": "interface",
+      "type": "com.clodhub/site-metadata",
+      "version": "1.0.0"
+    }
+  ],
+  "settings": [
+    {
+      "id": "businessType",
+      "name": "Businesstype",
+      "type": "string",
+      "required": false,
+      "secret": false,
+      "default": "LocalBusiness"
+    }
+  ]
+}
