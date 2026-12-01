@@ -1,6 +1,6 @@
 {
   "name": "site-metadata",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "sourceRevision": "219d7dc979278f850fe0efd83c5e11eee26c3217",
   "title": "Site metadata",
   "description": "What search engines and link previews read about a shop's site: schema.org structured data for the business, page metadata with an address for each language, sitemap.xml and robots.txt.",
@@ -14,7 +14,7 @@
     {
       "id": "site-metadata",
       "type": "com.clodhub/site-metadata",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "interfaces/site-metadata.json"
     }
   ],
@@ -52,7 +52,7 @@
     "integration": "The root layout calls `localBusiness(facts)` with the opening hours from opening-hours `openingHoursSpecification(schedule.hours)` and renders `<script type=\"application/ld+json\" dangerouslySetInnerHTML={{ __html: jsonLdScript(data) }} />` in the head. Each page's `generateMetadata` returns `pageMetadata({ title, description, siteName, siteAddress, path, language, languages, defaultLanguage })` with the path as written without a language prefix. `app/sitemap.xml/route.ts` answers `sitemapXml(siteAddress, pages, defaultLanguage)` as `application/xml`, and `app/robots.txt/route.ts` answers `robotsTxt(siteAddress, [\"/admin\", \"/en/admin\", \"/api/\"])` as `text/plain`. `siteAddress` is the site-host component's setting. Server only.",
     "infrastructure": "No service or account.",
     "verification": "`tests/web.test.ts` checks the settings template and the business type list, the JSON-LD against the source layout's for the same facts and with every optional fact, the as-needed prefix rule, the metadata against the source layout's alternates and Open Graph locales, a deeper page, an image, a site under a path and accented paths, the sitemap with language alternates, `x-default` and escaping, robots.txt, and that hostile text cannot close the JSON-LD script element. The class suite (`classes/site-metadata-class/check.mjs`) checks the shared contract on any implementation.",
-    "scenarios": "A day spa in Madrid with Spanish at `/` and English at `/en` shows in search results with its opening hours and as a rich card when a client shares a treatment page. A clothes shop sets `businessType` to `ClothingStore`. A search engine reads `/sitemap.xml`, finds both language versions of every page and never indexes the admin pages.",
+    "scenarios": "A shop in Madrid with Spanish at `/` and English at `/en` shows in search results with its opening hours and as a rich card when a client shares a service page. A clothes shop sets `businessType` to `ClothingStore`. A search engine reads `/sitemap.xml`, finds both language versions of every page and never indexes the admin pages.",
     "updates": "Patch updates replace the files only; nothing is stored. Removing the component removes the structured data and the two files; pages keep the titles the application gives them."
   },
   "agentInstructions": "Select this component for the site-metadata slot of every web shop. Set `businessType` to the most specific schema.org type that fits the shop (the recipe's business question; `LocalBusiness` when unsure). Connect the provided `site-metadata` to the application, whose layout, pages and `sitemap.xml` and `robots.txt` routes call it; pass the site-host component's `siteAddress` and the opening-hours component's schema.org hours.",
@@ -138,13 +138,13 @@
     {
       "reference": {
         "name": "pkg:clod/com.clodhub/site-metadata-class",
-        "version": "1.0.0",
-        "digest": "09d99b79353e61658cc4dae62d2f34c2c293bd9fa09a351c0bd5660026173705"
+        "version": "1.1.0",
+        "digest": "78c2db87bdbcf3bd81f2c0ae324e31a64dc2df460d70131b3a4004a9d72fcc00"
       },
       "descriptor": {
         "format": 3,
         "name": "pkg:clod/com.clodhub/site-metadata-class",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "title": "Site metadata",
         "summary": "schema.org structured data for a local business, page metadata with an address per language, sitemap.xml and robots.txt",
         "category": "presentation/page-sections",
@@ -152,7 +152,7 @@
         "provides": [
           {
             "type": "com.clodhub/site-metadata",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "path": "classes/site-metadata-class/site-metadata.json",
             "modules": {
               "server": [
@@ -176,7 +176,7 @@
         "inventory": [
           {
             "path": "classes/site-metadata-class/check.mjs",
-            "digest": "698367f662011fedfd18720ad38c32b0f292d2380d1917c84ca86f7133d37ea0"
+            "digest": "7e19280abcd9194666951c2b94a2c535fd57dfd466791236879a034e804ef880"
           },
           {
             "path": "classes/site-metadata-class/runtime.mjs",
@@ -184,7 +184,7 @@
           },
           {
             "path": "classes/site-metadata-class/site-metadata.json",
-            "digest": "9b1196c04aa25bf53b3f11b04f968afb4963cce7bfcf3ae46e4945e9d7529d21"
+            "digest": "e44f5fa7f5a047102654e234f122bfdadd8b1d3e417a31ba5bee333d976c08ae"
           }
         ],
         "verification": [
@@ -217,8 +217,8 @@
   "implements": [
     {
       "name": "pkg:clod/com.clodhub/site-metadata-class",
-      "version": "1.0.0",
-      "digest": "09d99b79353e61658cc4dae62d2f34c2c293bd9fa09a351c0bd5660026173705"
+      "version": "1.1.0",
+      "digest": "78c2db87bdbcf3bd81f2c0ae324e31a64dc2df460d70131b3a4004a9d72fcc00"
     }
   ],
   "release": {

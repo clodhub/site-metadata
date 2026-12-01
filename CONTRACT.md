@@ -22,7 +22,7 @@ Dependencies: none.
 `tools.lock.json` pins verification tools: node 26.5. Licence: `Apache-2.0` (`LICENCE`, `NOTICE`).
 
 ## Provided interfaces
-- `interfaces/site-metadata.json` defines `site-metadata` (com.clodhub/site-metadata) version 1.0.0.
+- `interfaces/site-metadata.json` defines `site-metadata` (com.clodhub/site-metadata) version 1.1.0.
 
 ## Required interfaces
 None.
@@ -42,7 +42,7 @@ No service or account.
 - `node --test tests/web.test.ts` (web, required-local; tools: node 26.5)
 
 ## Scenarios and presentation
-A day spa in Madrid with Spanish at `/` and English at `/en` shows in search results with its opening hours and as a rich card when a client shares a treatment page. A clothes shop sets `businessType` to `ClothingStore`. A search engine reads `/sitemap.xml`, finds both language versions of every page and never indexes the admin pages.
+A shop in Madrid with Spanish at `/` and English at `/en` shows in search results with its opening hours and as a rich card when a client shares a service page. A clothes shop sets `businessType` to `ClothingStore`. A search engine reads `/sitemap.xml`, finds both language versions of every page and never indexes the admin pages.
 
 ## Updates and removal
 Patch updates replace the files only; nothing is stored. Removing the component removes the structured data and the two files; pages keep the titles the application gives them.
